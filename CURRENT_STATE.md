@@ -24,8 +24,7 @@ Awaiting owner review. Not yet approved as complete.
 
 ## Pending tasks
 
-- Inspect the 5 pytest warnings (not yet looked at).
-- Start the server once and open `/health` and `/api/v1/system/info` in a browser.
+- Look at the remaining pytest warnings (only one of the 5 has been seen).
 - Re-run `pip install -r requirements-dev.txt` in a fresh virtualenv to confirm the pins resolve.
 - Owner review of Phase 0, then explicit approval for Phase 1.
 
@@ -60,17 +59,24 @@ Root: `README.md`, `PROJECT_RULES.md`, `CURRENT_STATE.md`, `requirements.txt`,
 Versions in that run: alembic 1.20.1, fastapi 0.168.3, httpx 0.29.0, pydantic 2.14.4,
 pytest 9.2.0, python-dotenv 1.2.4, SQLAlchemy 2.1.10, starlette 1.11.2, uvicorn 0.58.0.
 
-Not executed: the server has not been started with uvicorn, and nothing was run on PostgreSQL.
+4. Same Codespace, real server: `uvicorn app.main:create_app --factory --port 8001`, then `curl`:
+   - `GET /health` returned `{"status":"ok","version":"0.1.0","database":"connected","timestamp":"2026-12-19T18:02:55.312469Z","environment":"development"}`
+   - `GET /api/v1/system/info` returned project name "AI Gold Trading Desk", phase "Phase 0 - Foundation",
+     architecture "V1.0", modules `["api","config","database","logging"]`, database type "sqlite".
+   Both responses were read from a screenshot of the terminal. No secrets appeared in them.
+
+Not executed: nothing was run on PostgreSQL.
 
 ## Known issues
 
-1. Five pytest warnings exist and have not been reviewed.
-2. The running server and `/health` in a real browser are unverified (tests use the in-process test client).
-3. Verified on Python 3.14.2 only. Pins have not been re-installed from `requirements.txt` in a fresh environment.
-4. Model columns are provisional (storage only) and need review in Phase 1.
-5. No authentication: `/health` and `/api/v1/system/info` are public (they expose no secrets).
-6. `AGTD_DB_AUTO_CREATE` defaults to `true` in every environment, including production.
-7. Not tested on PostgreSQL; no PostgreSQL driver is installed (intentional in Phase 0).
+1. Five pytest warnings exist. The one inspected is a `StarletteDeprecationWarning`: using `httpx` with
+   `starlette.testclient` is deprecated and the library suggests `httpx2`. It affects test tooling only, not the
+   application. Switching would add or change a dependency, so it needs owner approval. The other four were not inspected.
+2. Verified on Python 3.14.2 only. Pins have not been re-installed from `requirements.txt` in a fresh environment.
+3. Model columns are provisional (storage only) and need review in Phase 1.
+4. No authentication: `/health` and `/api/v1/system/info` are public (they expose no secrets).
+5. `AGTD_DB_AUTO_CREATE` defaults to `true` in every environment, including production.
+6. Not tested on PostgreSQL; no PostgreSQL driver is installed (intentional in Phase 0).
 
 ## Next approved task
 
