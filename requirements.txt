@@ -1,0 +1,13 @@
+# Runtime dependencies (exact pins). Target Python: 3.13 (3.11+ expected to work, unverified).
+#
+# IMPORTANT: the Phase 0 build sandbox had no network, so NONE of these pins could be checked
+# against PyPI. They are a mutually compatible set of releases chosen from knowledge (Dec 2024
+# era). If `pip install -r requirements.txt` reports a conflict or a missing version, report it
+# before changing anything. The sandbox itself had pydantic 2.13.5 and python-dotenv 1.2.3, so
+# the config/logging tests were run against those versions, not these pins.
+fastapi==0.115.6
+uvicorn==0.34.0
+SQLAlchemy==2.0.36
+alembic==1.14.0
+pydantic==2.10.4
+python-dotenv==1.0.1
