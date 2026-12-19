@@ -36,7 +36,7 @@ Neither endpoint returns secrets or raw configuration.
 
 ## Python version
 
-Target: **Python 3.13**. Python 3.11+ is expected to work but has not been verified.
+Target: **Python 3.14**. The test suite was run on Python 3.14.2 only; other versions are unverified.
 
 ## Installation
 

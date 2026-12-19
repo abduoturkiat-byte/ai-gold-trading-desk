@@ -1,30 +1,32 @@
 # CURRENT_STATE.md
 
-Last updated: 2026-12-19 (end of Phase 0 build)
+Last updated: 2026-12-19 (after first full test run)
 
 ## Current phase
 
-**Phase 0 — Foundation & Project Initialization.** Implementation written; **verification is
-only partial** (see Tests executed and Known issues). Not yet approved as complete.
+**Phase 0 — Foundation & Project Initialization.** Implemented and the automated suite passes.
+Awaiting owner review. Not yet approved as complete.
 
 ## Completed tasks
 
 - Project structure with separated API, configuration, database, models, logging and tests.
 - FastAPI application factory (`app.main:create_app`), startup/shutdown lifespan.
 - Environment-variable configuration (`AGTD_*`, optional `.env`), validation, secret-safe errors.
-- SQLAlchemy 2.0 database layer, SQLite for development, PostgreSQL-compatible design.
+- SQLAlchemy database layer, SQLite for development, PostgreSQL-compatible design.
 - Nine entities modeled (storage only): MarketCandle, MarketTick, MarketEvent, AnalysisRun,
   AgentReport, TradeCandidate, PaperTrade, TradeJournal, SystemEvent — with indexes, UTC
   timestamps, integer ids, public UUIDs on AnalysisRun/TradeCandidate/PaperTrade, foreign keys.
-- Alembic structure and hand-written initial migration `0001`.
+- Alembic structure and hand-written initial migration `0001` (checked against the models by a test).
 - `GET /health` and `GET /api/v1/system/info`.
 - Logging (stdout, optional rotating file, text or JSON).
 - Test suite (54 tests), PROJECT_RULES.md, README.md, this file.
+- Dependency pins replaced with the versions actually installed and tested (see below).
 
 ## Pending tasks
 
-- Install `requirements-dev.txt` and run the full test suite (the build sandbox could not).
-- Confirm the dependency pins resolve on PyPI.
+- Inspect the 5 pytest warnings (not yet looked at).
+- Start the server once and open `/health` and `/api/v1/system/info` in a browser.
+- Re-run `pip install -r requirements-dev.txt` in a fresh virtualenv to confirm the pins resolve.
 - Owner review of Phase 0, then explicit approval for Phase 1.
 
 ## Files created
@@ -45,40 +47,31 @@ Root: `README.md`, `PROJECT_RULES.md`, `CURRENT_STATE.md`, `requirements.txt`,
 
 ## Tests executed
 
-Environment: Python 3.13.18, pytest 9.1.1, pydantic 2.13.5, python-dotenv 1.2.3.
-**Not installed in the sandbox and not installable (network off): fastapi, sqlalchemy, alembic, httpx.**
+1. Build sandbox (Python 3.13.18; fastapi, sqlalchemy, alembic, httpx not installable):
+   22 passed, 1 failed (missing packages), 31 skipped. Only config/logging tests really ran.
+2. GitHub Codespaces, Python 3.14.2, latest packages installed without pins:
+   **53 passed, 1 failed, 5 warnings.** The failure was `test_app_starts_and_exposes_expected_routes`
+   (`'_IncludedRouter' object has no attribute 'path'`): a test portability bug, not an application bug.
+3. Same Codespace after the test fix (`git pull`, `python -m pytest`):
+   **54 passed, 5 warnings in 2.10s.** This covers startup, health, system info, database
+   connectivity and initialization, models, migrations (upgrade, schema vs models, downgrade),
+   configuration (missing/invalid values) and logging.
 
-Command: `python3 -m pytest` — actual result: **22 passed, 1 failed, 31 skipped**.
+Versions in that run: alembic 1.20.1, fastapi 0.168.3, httpx 0.29.0, pydantic 2.14.4,
+pytest 9.2.0, python-dotenv 1.2.4, SQLAlchemy 2.1.10, starlette 1.11.2, uvicorn 0.58.0.
 
-- PASSED (22): `test_config.py` (config defaults, env/.env loading and precedence, invalid
-  and missing values, secret-safe errors, immutability) and `test_logging.py` (stdout, levels,
-  JSON, exceptions, file logging, idempotency, reset), plus the Python-version check.
-- FAILED (1): `test_dependencies.py::test_required_packages_are_installed` — correctly reports
-  missing `fastapi, sqlalchemy, alembic, httpx`. This is an environment gap, not a code result.
-- SKIPPED (31), **NOT run, so no result exists**: all of `test_database.py`, `test_models.py`,
-  `test_migrations.py`, `test_health.py`, `test_system_info.py`, `test_startup.py`.
-
-Also executed: `python3 -m compileall app migrations tests` (all files compile), and a scripted
-static comparison of the migration against the models (table, index, unique-constraint and
-column names match). Static checks do not replace running the tests.
+Not executed: the server has not been started with uvicorn, and nothing was run on PostgreSQL.
 
 ## Known issues
 
-1. **The application has never been started and the API, database, model and migration tests
-   have never run.** Acceptance criteria "application starts", "health endpoint responds" and
-   "database initializes" are therefore **unverified**.
-2. Dependency pins for fastapi, uvicorn, SQLAlchemy, alembic, pydantic, python-dotenv, pytest
-   and httpx are from knowledge, unchecked against PyPI. Config/logging tests ran on pydantic
-   2.13.5 / dotenv 1.2.3, not the pinned 2.10.4 / 1.0.1.
-3. Migration `0001` is hand-written; `test_migrated_schema_matches_models` is meant to catch drift
-   but has not run. It compares structure only (no type or server-default comparison).
+1. Five pytest warnings exist and have not been reviewed.
+2. The running server and `/health` in a real browser are unverified (tests use the in-process test client).
+3. Verified on Python 3.14.2 only. Pins have not been re-installed from `requirements.txt` in a fresh environment.
 4. Model columns are provisional (storage only) and need review in Phase 1.
 5. No authentication: `/health` and `/api/v1/system/info` are public (they expose no secrets).
 6. `AGTD_DB_AUTO_CREATE` defaults to `true` in every environment, including production.
-7. Tested nowhere on PostgreSQL; no PostgreSQL driver is installed (intentional in Phase 0).
-8. Python 3.11/3.12 unverified.
+7. Not tested on PostgreSQL; no PostgreSQL driver is installed (intentional in Phase 0).
 
 ## Next approved task
 
-None. **Do not start Phase 1.** Required first: run the full suite in a complete environment,
-fix anything it finds, then the owner reviews Phase 0 and gives explicit approval.
+None. **Do not start Phase 1** until the owner reviews Phase 0 and gives explicit approval.

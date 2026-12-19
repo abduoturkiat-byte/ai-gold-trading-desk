@@ -1,4 +1,4 @@
-# Development / test dependencies (exact pins; same caveat as requirements.txt).
+# Development / test dependencies (exact pins; same provenance as requirements.txt).
 -r requirements.txt
-pytest==8.3.4
-httpx==0.28.1
+pytest==9.2.0
+httpx==0.29.0
