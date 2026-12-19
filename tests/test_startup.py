@@ -9,7 +9,9 @@ pytestmark = requires_api
 
 
 def test_app_starts_and_exposes_expected_routes(client):
-    paths = {route.path for route in client.app.routes}
+    # Read paths from the OpenAPI schema: newer FastAPI wraps included routers in objects
+    # that have no '.path', so iterating app.routes is not portable across versions.
+    paths = set(client.get("/openapi.json").json()["paths"])
     assert "/health" in paths
     assert "/api/v1/system/info" in paths
     assert client.app.title == "AI Gold Trading Desk"
