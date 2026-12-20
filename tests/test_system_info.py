@@ -17,7 +17,7 @@ def test_system_info(client):
     assert body["project_name"] == "AI Gold Trading Desk"
     assert body["current_phase"].startswith("Phase 0")
     assert body["architecture_version"] == "V1.0"
-    assert body["enabled_modules"] == ["api", "config", "database", "logging"]
+    assert body["enabled_modules"] == ["api", "config", "database", "logging", "status_page"]
     assert body["database_type"] == "sqlite"
 
 

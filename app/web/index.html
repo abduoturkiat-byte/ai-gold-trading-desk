@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI Gold Trading Desk - لوحة الحالة</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>AI Gold Trading Desk</h1>
+          <p class="sub">لوحة حالة النظام</p>
+        </div>
+      </div>
+      <span class="phase" id="phase" dir="ltr">...</span>
+    </header>
+
+    <section class="hero" aria-live="polite">
+      <div class="pulse" id="pulse" data-state="loading"></div>
+      <div>
+        <p class="label">حالة النظام</p>
+        <p class="big" id="status-text">جاري الفحص...</p>
+      </div>
+    </section>
+
+    <div class="error" id="error" role="alert" hidden>
+      تعذّر الاتصال بالسيرفر. تأكد أنه شغّال ثم اضغط «تحديث الآن».
+    </div>
+
+    <section class="grid">
+      <article class="card">
+        <p class="label">قاعدة البيانات</p>
+        <p class="value" id="database">-</p>
+      </article>
+      <article class="card">
+        <p class="label">نوع القاعدة</p>
+        <p class="value" id="db-type" dir="ltr">-</p>
+      </article>
+      <article class="card">
+        <p class="label">نسخة التطبيق</p>
+        <p class="value" id="version" dir="ltr">-</p>
+      </article>
+      <article class="card">
+        <p class="label">نسخة المعمارية</p>
+        <p class="value" id="architecture" dir="ltr">-</p>
+      </article>
+      <article class="card">
+        <p class="label">البيئة</p>
+        <p class="value" id="environment" dir="ltr">-</p>
+      </article>
+      <article class="card">
+        <p class="label">وقت السيرفر</p>
+        <p class="value small" id="server-time" dir="ltr">-</p>
+      </article>
+    </section>
+
+    <section class="card modules">
+      <p class="label">الوحدات المفعّلة</p>
+      <ul class="chips" id="modules" dir="ltr"></ul>
+    </section>
+
+    <p class="note">هذه مرحلة تأسيسية: لا يوجد تداول ولا ذكاء اصطناعي ولا أسعار حيّة بعد.</p>
+
+    <footer class="foot">
+      <button id="refresh" type="button">تحديث الآن</button>
+      <span class="updated" id="updated"></span>
+    </footer>
+  </main>
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>

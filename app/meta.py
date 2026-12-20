@@ -7,4 +7,4 @@ ARCHITECTURE_VERSION = "V1.0"
 
 # Modules that exist and are enabled in the current phase.
 # Do not add entries here until the matching phase has been approved.
-ENABLED_MODULES = ("api", "config", "database", "logging")
+ENABLED_MODULES = ("api", "config", "database", "logging", "status_page")

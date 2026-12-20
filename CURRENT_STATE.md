@@ -21,9 +21,16 @@ Awaiting owner review. Not yet approved as complete.
 - Logging (stdout, optional rotating file, text or JSON).
 - Test suite (54 tests), PROJECT_RULES.md, README.md, this file.
 - Dependency pins replaced with the versions actually installed and tested (see below).
+- Phase 0 merged into `main` (PR #1, 2026-12-21).
+- **Status page (added 2026-12-21 on branch `status-page`, owner-approved, not yet merged):** read-only Arabic page
+  at `/` (`app/web/*`, `app/api/ui.py`), `status_page` added to `ENABLED_MODULES`, 5 new tests in `tests/test_ui.py`,
+  rules and README updated. Checked so far: JavaScript syntax (`node --check`), element ids, balanced HTML, no external
+  URLs, and a headless-Chrome render with **mocked** API data (no console errors). **Not yet run against the real
+  server, and the new/changed tests have not been executed** (the build sandbox has no fastapi).
 
 ## Pending tasks
 
+- Run `python -m pytest` on the `status-page` branch (expected 59 passed) and open `/` in the Codespace browser.
 - Look at the remaining pytest warnings (only one of the 5 has been seen).
 - Re-run `pip install -r requirements-dev.txt` in a fresh virtualenv to confirm the pins resolve.
 - Owner review of Phase 0, then explicit approval for Phase 1.
