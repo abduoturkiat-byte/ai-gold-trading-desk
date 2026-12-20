@@ -17,7 +17,8 @@ app/
   config.py          environment-variable settings (AGTD_ prefix), validation
   logging_config.py  stdout + optional rotating-file logging, text or JSON
   meta.py            project name, version, phase, enabled modules
-  api/               HTTP layer: health.py, v1/system.py, schemas.py, deps.py
+  api/               HTTP layer: health.py, v1/system.py, ui.py, schemas.py, deps.py
+  web/               read-only status page: index.html, style.css, app.js (no dependencies)
   db/                base.py (types, mixins), session.py (engine), init_db.py
   models/            MarketCandle, MarketTick, MarketEvent, AnalysisRun, AgentReport,
                      TradeCandidate, PaperTrade, TradeJournal, SystemEvent (storage only)
@@ -33,6 +34,9 @@ Endpoints:
 | GET | `/api/v1/system/info` | project name, current phase, architecture version, enabled modules, database type |
 
 Neither endpoint returns secrets or raw configuration.
+
+Status page: `GET /` shows an Arabic, mobile-friendly, read-only page with the system status.
+It only reads the two endpoints above and refreshes every 15 seconds. It has no trading or AI features.
 
 ## Python version
 

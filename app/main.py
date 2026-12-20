@@ -8,8 +8,9 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
-from app.api import health
+from app.api import health, ui
 from app.api import v1
 from app.config import Settings, get_settings
 from app.db.init_db import init_db
@@ -58,4 +59,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = None
     app.include_router(health.router)
     app.include_router(v1.router)
+    app.include_router(ui.router)
+    app.mount("/ui", StaticFiles(directory=ui.WEB_DIR), name="ui")
     return app

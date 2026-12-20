@@ -1,6 +1,6 @@
 # CURRENT_STATE.md
 
-Last updated: 2026-12-19 (after first full test run)
+Last updated: 2026-12-21 (status page verified)
 
 ## Current phase
 
@@ -19,8 +19,12 @@ Awaiting owner review. Not yet approved as complete.
 - Alembic structure and hand-written initial migration `0001` (checked against the models by a test).
 - `GET /health` and `GET /api/v1/system/info`.
 - Logging (stdout, optional rotating file, text or JSON).
-- Test suite (54 tests), PROJECT_RULES.md, README.md, this file.
+- Test suite (59 tests), PROJECT_RULES.md, README.md, this file.
 - Dependency pins replaced with the versions actually installed and tested (see below).
+- Phase 0 merged into `main` (PR #1, 2026-12-21).
+- **Status page (added 2026-12-21, owner-approved, merged from branch `status-page`):** read-only Arabic page
+  at `/` (`app/web/*`, `app/api/ui.py`), `status_page` added to `ENABLED_MODULES`, 5 new tests in `tests/test_ui.py`,
+  rules and README updated. Verified in Codespaces: 59 passed, and the page opened on the real server (see Tests executed).
 
 ## Pending tasks
 
@@ -64,6 +68,12 @@ pytest 9.2.0, python-dotenv 1.2.4, SQLAlchemy 2.1.10, starlette 1.11.2, uvicorn 
    - `GET /api/v1/system/info` returned project name "AI Gold Trading Desk", phase "Phase 0 - Foundation",
      architecture "V1.0", modules `["api","config","database","logging"]`, database type "sqlite".
    Both responses were read from a screenshot of the terminal. No secrets appeared in them.
+
+5. Codespaces, branch `status-page` (2026-12-21): `python -m pytest` -> **59 passed, 5 warnings in 2.72s.**
+6. Codespaces, branch `status-page`: server started with `uvicorn app.main:create_app --factory --port 8000`; the
+   status page opened through the forwarded (Private) port on a phone browser and showed: status "يعمل بشكل سليم",
+   database connected, sqlite, version 0.1.0, architecture V1.0, environment development, and the modules
+   api, config, database, logging, status_page. Verified from a screenshot.
 
 Not executed: nothing was run on PostgreSQL.
 

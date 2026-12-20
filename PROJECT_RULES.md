@@ -21,7 +21,11 @@ block the work, stop and ask. Do not work around it.
 - Live order execution: not implemented.
 - Paper order execution: not implemented. (The `PaperTrade` table exists as storage only.)
 - Market data connectors (MT5 or any broker/data feed): not implemented.
-- Authentication/authorization, background workers, schedulers, front-end: not implemented.
+- Authentication/authorization, background workers, schedulers: not implemented.
+- Front-end: the only approved UI is the **read-only status page** at `/` (owner approval,
+  2026-12-21). It is static, shows only what `/health` and `/api/v1/system/info` already expose,
+  uses no third-party scripts, fonts or CDNs, and has no controls that change anything. Any other
+  UI (trading screens, charts, forms, login) needs new approval.
 
 `ENABLED_MODULES` in `app/meta.py` must list only modules that exist and are approved.
 
